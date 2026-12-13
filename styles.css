@@ -88,7 +88,7 @@ main > * {
 .lede { font-size: 1.28rem; line-height: 1.55; margin-top: 1.4rem; }
 .how { color: var(--slate); font-size: 0.98rem; }
 
-.portrait { margin: 0 8px 3rem 0; justify-self: end; width: calc(100% - 8px); }
+.portrait { margin: 0.55rem 8px 3rem 0; justify-self: end; align-self: start; width: calc(100% - 8px); }  /* top lines up with the name */
 .portrait img {
   display: block; width: 100%; height: auto; aspect-ratio: 1; border-radius: 50%;
   box-shadow: 0 0 0 6px #fff, 0 0 0 8px var(--ink);   /* thin ink ring with a white gap */
