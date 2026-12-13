@@ -44,20 +44,27 @@
 <link rel="modulepreload" href="assets/moments/moments.js">
 <link rel="modulepreload" href="assets/moments/lib.js">
 <link rel="modulepreload" href="assets/moments/word-highlight/moment.js">
-<!-- short desktop windows (a laptop at 125-150% zoom): system.css fixes each section to one window height from
-     1280px up, so content taller than a short window ran over the next section. As on the kit's own tablet
-     rule, a section keeps at least its screens and grows past them instead of overlapping. -->
+<!-- sections as tall as their content (the client found full-screen sections left too much blank space):
+     one even gap between sections at every width, instead of system.css's one-window-per-section heights. -->
 <style>
-  @media (min-width: 1280px) {
-    main > :is(section, .section):not(.hero, .section--hero), footer.closing {
-      height: auto; min-height: calc(var(--h, 1) * 100vh); min-height: calc(var(--h, 1) * 100svh);
-      display: flex; flex-direction: column;
-    }
-    main > :is(section, .section):not(.hero, .section--hero) > :is(.wrap, .container), footer.closing > .wrap { flex: 1 0 auto; height: auto; min-height: 0; }
+  main > :is(section, .section):not(.hero, .section--hero), footer.closing {
+    height: auto; min-height: 0; display: block;
+    padding: clamp(64px, 7vw, 104px) 0;
   }
+  main > :is(section, .section):not(.hero, .section--hero) > :is(.wrap, .container), footer.closing > .wrap { height: auto; min-height: 0; }
+  main > .section + .section:not(.ground-inverse), main > .ground-inverse + .section { border-top: 0; }
+  footer.closing .closing__links { margin-top: clamp(64px, 7vw, 104px); }
+  #approach .mo-wh__text { margin-top: var(--s-4); }
   @media (min-width: 640px) and (max-height: 760px) {
     main > :is(.hero, .section--hero) { height: auto; min-height: 100svh; }
     main > :is(.hero, .section--hero) .hero__media { min-height: 480px; }
+  }
+</style>
+<style>
+  @media (min-width: 1024px) {
+    .hero__text { height: 100%; display: flex; flex-direction: column; }
+    .hero__text > .hero-facts { margin-top: auto; padding-top: var(--s-5); border-top: 1px solid var(--line); }
+    .hero-facts dd { font-family: var(--font-display); font-size: 32px; line-height: 1.1; letter-spacing: var(--display-tracking); font-weight: 400; }
   }
 </style>
 <!-- page CSS: inside the visuals only. The two figures (a chart and a diagram on white or grey) are shown whole. -->
@@ -67,8 +74,8 @@
   #projects .panel > .frame__img:not([data-fit]) { object-position: 0% 0%; }
   @media (max-width: 1023px) { #projects .card { grid-column: span 6; } }
   @media (max-width: 639px) { #projects .card { grid-column: 1 / -1; } #projects .panel { --p-h: 170px; height: 170px; min-height: 0; flex: none; aspect-ratio: auto; } #projects .card > p { margin-top: 4px; } }
-  #paper .frame--split, #background .frame--fill { background: #fff; }
-  #background .frame--fill > .frame__img { object-fit: contain; padding: var(--s-5); box-sizing: border-box; }
+  #paper .frame--split, #background .frame--split { background: #fff; }
+  #background .frame--split > .frame__img { object-fit: contain; padding: var(--s-5); box-sizing: border-box; }
   #paper .frame--split > .frame__img { object-fit: contain; object-position: 50% 0%; padding: var(--s-6); box-sizing: border-box; }
   #audit .frame--hero, #thesis .frame--hero { --ratio: 30%; background: #fff; }
   #thesis .frame--hero { background: #f1f1f1; }
@@ -126,6 +133,11 @@
         <h1 id="hero-h">AI and data projects by Madan Pandey</h1>
         <p class="hero__lead">I build retrieval and data systems, then measure how well they work. B.Tech in computer science from KIIT, ranked 67th of 4,276 students in my year.</p>
         <div class="btn-row"><a class="btn btn--primary" href="mailto:madanpandey1030@gmail.com">Email Madan<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a><a class="btn btn--secondary" href="#projects">See the projects</a></div>
+        <dl class="hero-facts">
+          <div><dt>CGPA at KIIT</dt><dd>9.06 / 10</dd></div>
+          <div><dt>IELTS Academic</dt><dd>7.5</dd></div>
+          <div><dt>Projects with public code</dt><dd>4</dd></div>
+        </dl>
       </div>
       <div class="hero__media span-6 start-7">
         <img src="img/madan-hero-1000.webp" srcset="img/madan-hero-640.webp 640w, img/madan-hero-1000.webp 1000w" sizes="(min-width: 1024px) 628px, 100vw" width="1000" height="1140" alt="Madan Pandey in a dark blazer and white shirt, smiling" style="--ly-pos: 50% 18%" fetchpriority="high" data-source="client" data-subject="Madan Pandey">
@@ -137,7 +149,7 @@
     </div></div>
   </section>
 
-  <section class="section" id="projects" aria-labelledby="projects-h" style="--hm: 2">
+  <section class="section" id="projects" aria-labelledby="projects-h">
     <div class="wrap">
       <div class="section-head"><h2 id="projects-h">Four projects, newest first</h2><p>Two I built alone, one paper I wrote alone and one team thesis. The code and data for each are public.</p></div>
       <div class="grid">
@@ -166,7 +178,7 @@
   </section>
 
   <section class="section" id="bujha" aria-labelledby="bujha-h">
-    <div class="wrap grid fill">
+    <div class="wrap grid">
       <div class="span-5 stack-5">
         <h2 id="bujha-h">Bujha AI answers from the sources you give it</h2>
         <p class="t-lead">Collect papers, uploads and GitHub repositories, then ask. Each citation opens the exact passage and page. I built all of it alone, from the React front end to the FastAPI back end and vector search.</p>
@@ -177,7 +189,7 @@
         </ul>
         <div class="btn-row"><a class="link" href="https://bujha.vercel.app/">Open the live site</a><a class="link" href="https://github.com/madaneeyy/bujha-ai">Read the code</a></div>
       </div>
-      <div class="frame frame--photo frame--fill span-6 start-7">
+      <div class="frame frame--photo frame--split span-6 start-7">
         <img class="frame__img" src="img/work/bujha-discover.webp" alt="The Bujha AI discover page with a collection of papers and repositories" width="1440" height="900" loading="lazy" style="object-position: 0% 0%" data-source="client" data-subject="Bujha AI">
       </div>
     </div>
@@ -238,8 +250,8 @@
     </div>
   </section>
 
-  <section class="section" id="background" aria-labelledby="background-h" style="--hm: 2">
-    <div class="wrap grid fill">
+  <section class="section" id="background" aria-labelledby="background-h">
+    <div class="wrap grid">
       <div class="span-5 stack-5">
         <h2 id="background-h">Background: KIIT, GMS Consultancy and courses</h2>
         <ul class="rows">
@@ -249,7 +261,7 @@
           <li><span class="rows__name">Courses outside the degree</span><p><a class="link" href="https://www.credly.com/go/J1eSp9a0">Retrieval-Augmented Generation</a> (IBM), Intermediate Machine Learning (Kaggle), <a class="link" href="https://coursera.org/verify/ZS842I6423T4">Data, Data, Everywhere</a> (Google), <a class="link" href="https://coursera.org/verify/PQHT001X1UP1">Business Analytics</a> (CU Boulder) and <a class="link" href="https://coursera.org/verify/WM9VWOXM5KZ6">Strategy and Game Theory</a> (IIM Ahmedabad).</p><span class="rows__value">2025 to 2026</span></li>
         </ul>
       </div>
-      <div class="frame frame--photo frame--fill span-6 start-7">
+      <div class="frame frame--photo frame--split span-6 start-7">
         <img class="frame__img" src="img/work/kaggle-certificate.webp" alt="Madan Pandey's Kaggle certificate for Intermediate Machine Learning, December 2026" width="1400" height="863" loading="lazy" data-source="client" data-subject="Kaggle certificate">
       </div>
     </div>
