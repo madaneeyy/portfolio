@@ -106,6 +106,7 @@
   @media (max-width: 639px) { .timeline > li { grid-template-columns: minmax(0, 1fr); } }
   /* certificates */
   .certs .rows > li > p { color: var(--muted); }
+  .certs .rows > li > p > .link { display: flex; width: max-content; margin-top: 2px; }
   #certificates .frame--split { background: #fff; }
   #certificates .frame--split > .frame__img { object-fit: contain; padding: var(--s-5); box-sizing: border-box; }
   /* contact */
@@ -118,6 +119,29 @@
   .site-footer { padding: 0 0 var(--s-6); }
   .site-foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--s-3); padding-top: var(--s-5); border-top: 1px solid var(--line); font-size: var(--t-small); color: var(--muted); }
   .site-foot a { color: var(--muted); }
+  /* cards: each project and each skill group is one block, on every screen */
+  .project { padding: var(--s-5); border-radius: var(--r-lg); background: color-mix(in oklab, var(--bg) 45%, white); border: 1px solid var(--line); }
+  .project__pic { margin: 0 0 var(--s-2); }
+  .skills { border-top: 0; padding-top: 0; }
+  .skills > div { padding: var(--s-5); border-radius: var(--r-lg); background: color-mix(in oklab, var(--bg) 45%, white); border: 1px solid var(--line); }
+  .tags li { background: #fff; }
+  .section-head > .sec-label, .section-head .sec-label { font: 500 var(--t-small)/1.4 var(--font-text); color: var(--accent); margin: 0 0 var(--s-3); max-width: none; }
+  @media (max-width: 1023px) {
+    .hero-facts { display: grid; margin-top: var(--s-6); padding-top: var(--s-5); border-top: 1px solid var(--line); }
+    .hero-facts dd { font-family: var(--font-display); font-size: 24px; line-height: 1.1; }
+  }
+  @media (max-width: 639px) {
+    .project { padding: var(--s-4); }
+    .skills { grid-template-columns: minmax(0, 1fr); gap: var(--s-4); margin-top: var(--s-6); }
+    .skills > div { padding: var(--s-4); }
+    .projects { row-gap: var(--s-5); }
+    .project__links { gap: 0 var(--s-5); }
+    #certificates .frame--split { display: none; }
+    .hero-facts { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s-3); }
+    .hero-facts dt { font-size: 13px; }
+    .timeline > li { gap: var(--s-1); padding: var(--s-5) 0; }
+    .timeline__kind { display: inline; margin-right: var(--s-2); }
+  }
 </style>
 </head>
 <body>
