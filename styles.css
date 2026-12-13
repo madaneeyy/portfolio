@@ -74,23 +74,29 @@ main > * {
   padding-left: 1.5rem; padding-right: 1.5rem;
 }
 
-/* ---------- intro ---------- */
+/* ---------- intro: the portrait stands on the section's baseline ---------- */
 .intro {
-  display: grid; grid-template-columns: minmax(0, var(--measure)) var(--side);
-  gap: var(--gap); align-items: end;
-  padding-top: 4.5rem; padding-bottom: 3.5rem;
+  display: grid; grid-template-columns: minmax(0, var(--measure)) 21rem;
+  column-gap: var(--gap); row-gap: 0; align-items: end;
+  padding-top: 3.5rem;
+  margin-bottom: 4rem;
+}
+.intro-text { padding-bottom: 2.75rem; }
+.intro::after {           /* the baseline, spanning the full column */
+  content: ""; grid-column: 1 / -1; height: 4px; background: var(--ink);
 }
 .lede { font-size: 1.28rem; line-height: 1.55; margin-top: 1.4rem; }
 .how { color: var(--slate); font-size: 0.98rem; }
 
-.card {
-  background: var(--mist); border-radius: 10px; padding: 1.15rem 1.25rem;
-  font-family: var(--sans); font-size: 0.93rem;
+.portrait { display: block; justify-self: end; width: 100%; }
+.portrait img { display: block; width: 100%; height: auto; }
+
+.reach {
+  display: grid; grid-template-columns: repeat(2, minmax(0, max-content)); gap: 0.9rem 2.5rem;
+  margin: 1.8rem 0 0; font-family: var(--sans); font-size: 0.95rem;
 }
-.card dl { margin: 0; }
-.card dt { color: var(--slate); font-size: 0.82rem; margin-top: 0.7rem; }
-.card dt:first-child { margin-top: 0; }
-.card dd { margin: 0.05rem 0 0; overflow-wrap: anywhere; font-size: 0.9rem; }
+.reach dt { color: var(--slate); font-size: 0.82rem; }
+.reach dd { margin: 0.05rem 0 0; overflow-wrap: anywhere; }
 
 /* ---------- source markers: the one bold element ---------- */
 .src {
@@ -193,9 +199,11 @@ details p { margin-top: 0.6rem; }
 
 /* ---------- smaller screens ---------- */
 @media (max-width: 900px) {
-  .intro, .project { grid-template-columns: minmax(0, 1fr); gap: 1.75rem; }
-  .intro { padding-top: 2.5rem; }
-  .card { max-width: 26rem; }
+  .project { grid-template-columns: minmax(0, 1fr); gap: 1.75rem; }
+  .intro { grid-template-columns: minmax(0, 1fr); gap: 0; padding-top: 2rem; }
+  .portrait { order: -1; justify-self: start; width: 15rem; border-bottom: 4px solid var(--ink); margin-bottom: 1.75rem; }
+  .intro::after { display: none; }
+  .intro-text { padding-bottom: 0; }
   .sources { position: static; border-top: 1px solid var(--rule); padding-top: 1rem; }
 }
 @media (max-width: 640px) {
@@ -205,6 +213,7 @@ details p { margin-top: 0.6rem; }
   html { scroll-padding-top: 6rem; }
   main > *, .foot { padding-left: 1.1rem; padding-right: 1.1rem; }
   .lede { font-size: 1.15rem; }
+  .reach { grid-template-columns: minmax(0, 1fr); }
   /* table becomes a list */
   table, thead, tbody, tr, td { display: block; }
   thead { position: absolute; left: -9999px; }
