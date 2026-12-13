@@ -43,7 +43,6 @@
 <script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
 <link rel="modulepreload" href="assets/moments/moments.js">
 <link rel="modulepreload" href="assets/moments/lib.js">
-<link rel="modulepreload" href="assets/moments/photo-chapters/moment.js">
 <link rel="modulepreload" href="assets/moments/word-highlight/moment.js">
 <!-- short desktop windows (a laptop at 125-150% zoom): system.css fixes each section to one window height from
      1280px up, so content taller than a short window ran over the next section. As on the kit's own tablet
@@ -63,9 +62,11 @@
 </style>
 <!-- page CSS: inside the visuals only. The two figures (a chart and a diagram on white or grey) are shown whole. -->
 <style>
-  #projects .mo-ph__pic > img[data-fit] { object-fit: contain; background: #fff; box-sizing: border-box; padding: var(--s-5); }
-  #projects.is-live .mo-ph__pic > img[data-fit] { padding: var(--s-6) var(--s-6) var(--s-6) calc(440px + 2 * var(--s-5)); }
-  @media (max-width: 639px) { #projects.is-live .mo-ph__pic > img[data-fit] { padding: var(--s-4) var(--s-4) 50% var(--s-4); object-position: 50% 30%; } }
+  #projects .panel { --p-h: clamp(180px, 15vw, 240px); background: #fff; }
+  #projects .panel > .frame__img[data-fit] { object-fit: contain; padding: var(--s-4); box-sizing: border-box; }
+  #projects .panel > .frame__img:not([data-fit]) { object-position: 0% 0%; }
+  @media (max-width: 1023px) { #projects .card { grid-column: span 6; } }
+  @media (max-width: 639px) { #projects .card { grid-column: 1 / -1; } #projects .panel { --p-h: 170px; height: 170px; min-height: 0; flex: none; aspect-ratio: auto; } #projects .card > p { margin-top: 4px; } }
   #paper .frame--split, #background .frame--fill { background: #fff; }
   #background .frame--fill > .frame__img { object-fit: contain; padding: var(--s-5); box-sizing: border-box; }
   #paper .frame--split > .frame__img { object-fit: contain; object-position: 50% 0%; padding: var(--s-6); box-sizing: border-box; }
@@ -73,13 +74,14 @@
   #thesis .frame--hero { background: #f1f1f1; }
   #audit .frame--hero > .frame__img, #thesis .frame--hero > .frame__img { object-fit: contain; padding: var(--s-5); box-sizing: border-box; }
   @media (max-width: 639px) { #audit .frame--hero, #thesis .frame--hero { --ratio: 56%; } #audit .frame--hero > .frame__img, #thesis .frame--hero > .frame__img { padding: var(--s-2); } }
+  @media (min-width: 640px) and (max-width: 1023px) { #audit .frame--hero, #thesis .frame--hero { --ratio: 64%; } }
 </style>
 </head>
 <body>
 <!-- type: service (a person hired for research and engineering work; site-kind other)
      deal: hero split, nav nav-centre, close close-type, footer footer-columns, rhythm dark-band, buttons solid, mark dots, grounds none
      palette swap-pastels (a cool, quiet blue for a data and research portfolio), type red-hat
-     moments: photo-chapters (#projects), word-highlight (#approach)
+     moments: word-highlight (#approach); photo-chapters was dropped: it fell apart wherever its script did not load
      every picture is Madan's own: his portrait and screenshots or figures from his projects. -->
 <header class="nav nav--centre">
   <div class="wrap nav__bar">
@@ -135,31 +137,31 @@
     </div></div>
   </section>
 
-  <section class="section" id="projects" data-moment="photo-chapters" aria-labelledby="projects-h">
-    <div class="wrap mo-ph">
-      <div class="mo-ph__head"><h2 id="projects-h">Four projects, newest first</h2><p>Two I built alone, one paper I wrote alone and one team thesis. The code and data for each are public.</p></div>
-      <ol class="mo-ph__list">
-        <li class="mo-ph__ch">
-          <figure class="mo-ph__pic"><img src="img/work/bujha-chat.webp" alt="Bujha AI answering a question with numbered citations beside the source passage" width="1440" height="900" data-source="client" data-subject="Bujha AI"></figure>
+  <section class="section" id="projects" aria-labelledby="projects-h" style="--hm: 2">
+    <div class="wrap">
+      <div class="section-head"><h2 id="projects-h">Four projects, newest first</h2><p>Two I built alone, one paper I wrote alone and one team thesis. The code and data for each are public.</p></div>
+      <div class="grid">
+        <a class="card card--open card--row span-3" href="#bujha">
+          <div class="panel panel--top"><img class="frame__img" src="img/work/bujha-chat.webp" alt="Bujha AI answering a question with numbered citations beside the source passage" width="1440" height="900" loading="lazy" data-source="client" data-subject="Bujha AI"></div>
           <h3>Bujha AI</h3>
-          <p>Ask questions about papers, files and GitHub code. Every answer cites the passage it came from.</p>
-        </li>
-        <li class="mo-ph__ch">
-          <figure class="mo-ph__pic"><img src="img/work/audit-problems.webp" alt="Bar chart of the data problems found in Wikidata, OpenStreetMap and Wikipedia" width="1004" height="629" data-fit data-source="client" data-subject="Nepal open-data audit"></figure>
+          <p>Ask questions about papers, files and GitHub code. Every answer cites its passage.</p>
+        </a>
+        <a class="card card--open card--row span-3" href="#audit">
+          <div class="panel panel--top"><img class="frame__img" src="img/work/audit-problems.webp" alt="Bar chart of the data problems found in Wikidata, OpenStreetMap and Wikipedia" width="1004" height="629" loading="lazy" data-fit data-source="client" data-subject="Nepal open-data audit"></div>
           <h3>Nepal open-data audit</h3>
-          <p>Wikidata, OpenStreetMap and Wikipedia checked against official records for 753 local governments.</p>
-        </li>
-        <li class="mo-ph__ch">
-          <figure class="mo-ph__pic"><img src="img/work/paper-design.webp" alt="Diagram of the routing design tested in the preprint: an NLI router sends each sentence to a specialist or the plain judge prompt" width="1400" height="540" data-fit data-source="client" data-subject="Preprint"></figure>
+          <p>Three open sources checked against official records for 753 local governments.</p>
+        </a>
+        <a class="card card--open card--row span-3" href="#paper">
+          <div class="panel panel--top"><img class="frame__img" src="img/work/paper-design.webp" alt="Diagram of the routing design tested in the preprint" width="1400" height="540" loading="lazy" data-fit data-source="client" data-subject="When Routing Does Not Help"></div>
           <h3>When Routing Does Not Help</h3>
-          <p>A preprint on LLM judges: three models, 1,352 sentences, five languages, a plan fixed in advance.</p>
-        </li>
-        <li class="mo-ph__ch">
-          <figure class="mo-ph__pic"><img src="img/work/thesis-samples.webp" alt="Three EuroSAT satellite images used in the thesis: a highway junction, a residential area and pasture" width="1445" height="405" data-fit data-source="client" data-subject="Bachelor's thesis"></figure>
+          <p>A preprint on LLM judges: three models, 1,352 sentences, five languages.</p>
+        </a>
+        <a class="card card--open card--row span-3" href="#thesis">
+          <div class="panel panel--top"><img class="frame__img" src="img/work/thesis-samples.webp" alt="Three EuroSAT satellite images used in the thesis" width="1445" height="405" loading="lazy" data-fit data-source="client" data-subject="Bachelor's thesis"></div>
           <h3>Bachelor's thesis</h3>
-          <p>Are image classifiers with similar accuracy equally reliable? My part was the Vision Transformer.</p>
-        </li>
-      </ol>
+          <p>Are classifiers with similar accuracy equally reliable? My part was the ViT.</p>
+        </a>
+      </div>
     </div>
   </section>
 
