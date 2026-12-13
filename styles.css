@@ -76,7 +76,7 @@ main > * {
 
 /* ---------- intro ---------- */
 .intro {
-  display: grid; grid-template-columns: minmax(0, 1fr) 27rem;
+  display: grid; grid-template-columns: minmax(0, 1fr) 23rem;
   column-gap: var(--gap); row-gap: 0; align-items: center;
   padding-top: 3.5rem;
   margin-bottom: 4rem;
@@ -89,7 +89,7 @@ main > * {
 .how { color: var(--slate); font-size: 0.98rem; }
 
 /* the portrait sits straight on the white page and fades out below the chest: no frame, no hard edges */
-.portrait { margin: 0 -1rem 2rem 0; justify-self: end; align-self: center; width: calc(100% + 1rem); }
+.portrait { margin: 0 0 0.5rem; justify-self: end; align-self: end; width: 100%; }
 .portrait img {
   display: block; width: 100%; height: auto;
 }
@@ -204,7 +204,7 @@ details p { margin-top: 0.6rem; }
 @media (max-width: 900px) {
   .project { grid-template-columns: minmax(0, 1fr); gap: 1.75rem; }
   .intro { grid-template-columns: minmax(0, 1fr); gap: 0; padding-top: 2rem; }
-  .portrait { order: -1; justify-self: start; width: min(17rem, 100%); margin: 0 0 0.5rem -0.5rem; }
+  .portrait { order: -1; justify-self: start; width: min(15rem, 80%); margin: 0 0 0.5rem; }
   .intro::after { display: none; }
   .intro-text { padding-bottom: 0; }
   .sources { position: static; border-top: 1px solid var(--rule); padding-top: 1rem; }
