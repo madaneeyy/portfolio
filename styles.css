@@ -88,10 +88,9 @@ main > * {
 .lede { font-size: 1.28rem; line-height: 1.55; margin-top: 1.4rem; }
 .how { color: var(--slate); font-size: 0.98rem; }
 
-.portrait { margin: 0.55rem 8px 3rem 0; justify-self: end; align-self: start; width: calc(100% - 8px); }  /* top lines up with the name */
+.portrait { margin: 0.55rem 0 3rem; justify-self: end; align-self: start; width: 100%; }  /* top lines up with the name */
 .portrait img {
-  display: block; width: 100%; height: auto; aspect-ratio: 1; border-radius: 50%;
-  box-shadow: 0 0 0 6px #fff, 0 0 0 8px var(--ink);   /* thin ink ring with a white gap */
+  display: block; width: 100%; height: auto; aspect-ratio: 1;
 }
 
 .reach {
@@ -204,7 +203,7 @@ details p { margin-top: 0.6rem; }
 @media (max-width: 900px) {
   .project { grid-template-columns: minmax(0, 1fr); gap: 1.75rem; }
   .intro { grid-template-columns: minmax(0, 1fr); gap: 0; padding-top: 2rem; }
-  .portrait { order: -1; justify-self: start; width: 9rem; margin: 0.5rem 0 1.5rem 0.5rem; }
+  .portrait { order: -1; justify-self: start; width: 9rem; margin: 0.25rem 0 1.5rem; }
   .intro::after { display: none; }
   .intro-text { padding-bottom: 0; }
   .sources { position: static; border-top: 1px solid var(--rule); padding-top: 1rem; }
