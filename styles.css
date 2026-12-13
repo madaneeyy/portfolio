@@ -7,6 +7,7 @@
   --text: #1f2733;      /* body copy */
   --crimson: #c8102e;   /* source markers and focus only */
   --mist: #edf1f6;      /* panels */
+  --panel: #d5dfec;     /* behind the portrait */
   --slate: #586474;     /* secondary text */
   --rule: #d6dce4;
 
@@ -88,8 +89,14 @@ main > * {
 .lede { font-size: 1.28rem; line-height: 1.55; margin-top: 1.4rem; }
 .how { color: var(--slate); font-size: 0.98rem; }
 
-.portrait { display: block; justify-self: end; width: 100%; }
-.portrait img { display: block; width: 100%; height: auto; }
+/* the photo stands in front of a panel that starts at shoulder height;
+   the panel edges frame the arms, so the crop reads as deliberate */
+.portrait { position: relative; margin: 0; justify-self: end; width: 100%; }
+.portrait::before {
+  content: ""; position: absolute; left: 0; right: 0; bottom: 0; top: 34%;
+  background: var(--panel);
+}
+.portrait img { position: relative; display: block; width: 100%; height: auto; }
 
 .reach {
   display: grid; grid-template-columns: repeat(2, minmax(0, max-content)); gap: 0.9rem 2.5rem;
