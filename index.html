@@ -94,6 +94,14 @@
   .ext:hover { color: var(--accent); }
   .ext:hover svg { transform: translate(2px, -2px); }
   /* experience and education */
+  .research__intro { color: var(--muted); max-width: 40ch; margin-top: var(--s-4); }
+  .interests { list-style: none; margin: 0; padding: 0; }
+  .interests > li { padding: var(--s-5) 0; border-top: 1px solid var(--line); }
+  .interests > li:last-child { border-bottom: 1px solid var(--line); }
+  .interests h3 { font-family: var(--font-display); font-weight: 400; font-size: clamp(20px, 1.7vw, 24px); line-height: 1.25; letter-spacing: var(--display-tracking); margin: 0 0 var(--s-2); }
+  .interests p { max-width: 60ch; margin: 0 0 var(--s-2); }
+  .interests__from { font-size: var(--t-small); color: var(--accent); text-decoration: underline; text-underline-offset: 3px; display: inline-flex; align-items: center; min-height: 44px; }
+  .project { scroll-margin-top: 88px; }
   .timeline { list-style: none; margin: 0; padding: 0; }
   .timeline > li { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 9fr); gap: var(--s-3) var(--gutter); padding: var(--s-6) 0; border-top: 1px solid var(--line); }
   .timeline > li:last-child { border-bottom: 1px solid var(--line); }
@@ -151,6 +159,7 @@
     <a class="nav__logo" href="#top"><span class="mark" data-mark="dots" aria-hidden="true"></span>Madan Pandey</a>
     <nav class="nav__links" aria-label="Main">
       <div class="nav__item"><a class="nav__link" href="#about">About</a></div>
+      <div class="nav__item"><a class="nav__link" href="#research">Research</a></div>
       <div class="nav__item"><a class="nav__link" href="#projects">Projects</a></div>
       <div class="nav__item"><a class="nav__link" href="#experience">Experience</a></div>
       <div class="nav__item"><a class="nav__link" href="#certificates">Certificates</a></div>
@@ -216,11 +225,25 @@
     </div>
   </section>
 
+  <section class="section" id="research" aria-labelledby="research-h">
+    <div class="wrap">
+      <div class="grid">
+        <div class="span-4"><p class="sec-label">Research</p><h2 id="research-h">Research interests</h2><p class="research__intro">The thread through my work is measurement: how to tell whether a system's output can be trusted, and how to show it with numbers others can check.</p></div>
+        <ul class="interests span-7 start-6">
+          <li><h3>Evaluating retrieval-augmented generation</h3><p>Measuring whether answers are supported by the passages they cite, and which retrieval changes actually improve them.</p><a class="interests__from" href="#work-bujha">From Bujha AI</a></li>
+          <li><h3>Reliability of LLM judges</h3><p>When automatic judges can be trusted, and when tricks such as routing make them worse, in English and other languages.</p><a class="interests__from" href="#work-paper">From my preprint</a></li>
+          <li><h3>Data quality in open knowledge</h3><p>Finding errors in open data such as Wikidata and OpenStreetMap by checking it against official records, and fixing them at the source.</p><a class="interests__from" href="#work-audit">From the Nepal open-data audit</a></li>
+          <li><h3>Robustness and calibration</h3><p>How models behave under noise and domain shift, and whether their confidence matches how often they are right.</p><a class="interests__from" href="#work-thesis">From my thesis</a></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
   <section class="section" id="projects" aria-labelledby="projects-h">
     <div class="wrap">
       <div class="section-head"><p class="sec-label">Projects</p><h2 id="projects-h">Selected work</h2><p>Four projects from 2026, newest first. The code and data for each are public.</p></div>
       <div class="grid projects">
-        <article class="project span-6">
+        <article class="project span-6" id="work-bujha">
           <figure class="project__pic"><img src="img/work/bujha-chat.webp" alt="Bujha AI answering a question with numbered citations beside the source passage" width="1440" height="900" loading="lazy"></figure>
           <p class="project__meta">Solo project, August 2026 to now</p>
           <h3>Bujha AI</h3>
@@ -229,7 +252,7 @@
           <ul class="tags"><li>Python</li><li>FastAPI</li><li>React</li><li>TypeScript</li><li>Tailwind CSS</li><li>Vite</li><li>PostgreSQL</li><li>pgvector</li><li>Supabase</li><li>fastembed</li><li>Docker</li><li>GitHub Actions</li></ul>
           <div class="project__links"><a class="ext" href="https://bujha.vercel.app/">Live site<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10M7 17L17 7"/></svg></a><a class="ext" href="https://github.com/madaneeyy/bujha-ai">Code<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10M7 17L17 7"/></svg></a><a class="ext" href="https://github.com/madaneeyy/bujha-ai/blob/main/evaluation/ABLATION.md">Evaluation<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10M7 17L17 7"/></svg></a></div>
         </article>
-        <article class="project span-6">
+        <article class="project span-6" id="work-audit">
           <figure class="project__pic project__pic--fit"><img src="img/work/audit-causes.webp" alt="Bar chart: why Wikidata, Wikipedia and OpenStreetMap disagree with official records" width="1003" height="444" loading="lazy"></figure>
           <p class="project__meta">Solo project, September to December 2026</p>
           <h3>Nepal open-data audit</h3>
@@ -238,7 +261,7 @@
           <ul class="tags"><li>Python</li><li>pandas</li><li>GeoPandas</li><li>Shapely</li><li>SciPy</li><li>scikit-learn</li><li>SPARQL</li><li>Overpass API</li><li>pytest</li><li>GitHub Actions</li></ul>
           <div class="project__links"><a class="ext" href="https://github.com/madaneeyy/nepal-palika-data-audit">Code<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10M7 17L17 7"/></svg></a><a class="ext" href="https://doi.org/10.5281/zenodo.24943845">Dataset<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10M7 17L17 7"/></svg></a><a class="ext" href="https://www.kaggle.com/datasets/themadanpandey/nepal-local-governments-linked-open-data-audit">Kaggle<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10M7 17L17 7"/></svg></a><a class="ext" href="https://www.wikidata.org/wiki/Special:Contributions/Iscogun">Wikidata edits<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10M7 17L17 7"/></svg></a></div>
         </article>
-        <article class="project span-6">
+        <article class="project span-6" id="work-paper">
           <figure class="project__pic project__pic--fit"><img src="img/work/paper-design.webp" alt="Diagram of the routing design tested in the preprint" width="1400" height="540" loading="lazy"></figure>
           <p class="project__meta">Preprint, sole author, 2026. Submitted to NEJLT</p>
           <h3>When Routing Does Not Help</h3>
@@ -247,7 +270,7 @@
           <ul class="tags"><li>Python</li><li>PyTorch</li><li>Transformers</li><li>sentence-transformers</li><li>statsmodels</li><li>Gemini API</li><li>Groq API</li><li>LaTeX</li></ul>
           <div class="project__links"><a class="ext" href="https://doi.org/10.5281/zenodo.24634163">Preprint<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10M7 17L17 7"/></svg></a><a class="ext" href="https://doi.org/10.5281/zenodo.24629141">Code and data<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10M7 17L17 7"/></svg></a><a class="ext" href="https://github.com/madaneeyy/rag-llm-judge-reliability">GitHub<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10M7 17L17 7"/></svg></a></div>
         </article>
-        <article class="project span-6">
+        <article class="project span-6" id="work-thesis">
           <figure class="project__pic project__pic--fit"><img src="img/work/thesis-vit.webp" alt="Diagram of the Vision Transformer: image patches, linear projection, transformer encoder and classification head" width="1140" height="580" loading="lazy"></figure>
           <p class="project__meta">Bachelor's thesis, team of five, 2026. Graded O</p>
           <h3>Reliability of vision models</h3>
