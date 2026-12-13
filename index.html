@@ -94,13 +94,9 @@
   .ext:hover { color: var(--accent); }
   .ext:hover svg { transform: translate(2px, -2px); }
   /* experience and education */
-  .research__intro { color: var(--muted); max-width: 40ch; margin-top: var(--s-4); }
   .interests { list-style: none; margin: 0; padding: 0; }
-  .interests > li { padding: var(--s-5) 0; border-top: 1px solid var(--line); }
+  .interests > li { padding: var(--s-4) 0; border-top: 1px solid var(--line); font-family: var(--font-display); font-size: clamp(20px, 1.7vw, 24px); line-height: 1.3; letter-spacing: var(--display-tracking); }
   .interests > li:last-child { border-bottom: 1px solid var(--line); }
-  .interests h3 { font-family: var(--font-display); font-weight: 400; font-size: clamp(20px, 1.7vw, 24px); line-height: 1.25; letter-spacing: var(--display-tracking); margin: 0 0 var(--s-2); }
-  .interests p { max-width: 60ch; margin: 0 0 var(--s-2); }
-  .interests__from { font-size: var(--t-small); color: var(--accent); text-decoration: underline; text-underline-offset: 3px; display: inline-flex; align-items: center; min-height: 44px; }
   .project { scroll-margin-top: 88px; }
   .timeline { list-style: none; margin: 0; padding: 0; }
   .timeline > li { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 9fr); gap: var(--s-3) var(--gutter); padding: var(--s-6) 0; border-top: 1px solid var(--line); }
@@ -228,12 +224,14 @@
   <section class="section" id="research" aria-labelledby="research-h">
     <div class="wrap">
       <div class="grid">
-        <div class="span-4"><p class="sec-label">Research</p><h2 id="research-h">Research interests</h2><p class="research__intro">The thread through my work is measurement: how to tell whether a system's output can be trusted, and how to show it with numbers others can check.</p></div>
+        <div class="span-4"><p class="sec-label">Research</p><h2 id="research-h">Research interests</h2></div>
         <ul class="interests span-7 start-6">
-          <li><h3>Evaluating retrieval-augmented generation</h3><p>Measuring whether answers are supported by the passages they cite, and which retrieval changes actually improve them.</p><a class="interests__from" href="#work-bujha">From Bujha AI</a></li>
-          <li><h3>Reliability of LLM judges</h3><p>When automatic judges can be trusted, and when tricks such as routing make them worse, in English and other languages.</p><a class="interests__from" href="#work-paper">From my preprint</a></li>
-          <li><h3>Data quality in open knowledge</h3><p>Finding errors in open data such as Wikidata and OpenStreetMap by checking it against official records, and fixing them at the source.</p><a class="interests__from" href="#work-audit">From the Nepal open-data audit</a></li>
-          <li><h3>Robustness and calibration</h3><p>How models behave under noise and domain shift, and whether their confidence matches how often they are right.</p><a class="interests__from" href="#work-thesis">From my thesis</a></li>
+          <li>Information retrieval</li>
+          <li>Retrieval-augmented generation</li>
+          <li>Evaluation of large language models</li>
+          <li>Multilingual NLP</li>
+          <li>Data quality and knowledge graphs</li>
+          <li>Robustness and calibration of ML models</li>
         </ul>
       </div>
     </div>
