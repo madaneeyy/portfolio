@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Madan Pandey: AI and data projects</title>
+<title>Madan Pandey: portfolio</title>
 <meta name="description" content="Computer science graduate from Nepal, ranked 67th of 4,276 at KIIT. Retrieval systems, an open-data audit, a preprint on LLM judges and a vision thesis, with code and data.">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Madan Pandey: AI and data projects">
+<meta property="og:title" content="Madan Pandey: portfolio">
 <meta property="og:description" content="Retrieval systems, an open-data audit, a preprint on LLM judges and a vision thesis, with code and data.">
 <meta property="og:image" content="https://madan-pandey.com.np/share.jpg">
 <meta property="og:url" content="https://madan-pandey.com.np/">
@@ -40,82 +40,97 @@
 }
 </style>
 <script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
-<!-- sections as tall as their content (the client found full-screen sections left too much blank space):
-     one even gap between sections at every width, instead of system.css's one-window-per-section heights. -->
 <style>
-  main > :is(section, .section):not(.hero, .section--hero), footer.closing {
-    height: auto; min-height: 0; display: block;
-    padding: clamp(64px, 7vw, 104px) 0;
-  }
-  main > :is(section, .section):not(.hero, .section--hero) > :is(.wrap, .container), footer.closing > .wrap { height: auto; min-height: 0; }
-  main > .section + .section:not(.ground-inverse), main > .ground-inverse + .section { border-top: 0; }
-  footer.closing .closing__links { margin-top: clamp(64px, 7vw, 104px); }
-  #approach { padding-block: clamp(48px, 6vw, 88px); }
-  #approach .approach__label { font-family: var(--font-text); font-size: var(--t-small); font-weight: 500; letter-spacing: 0; color: var(--muted); margin: 0; }
-  #approach .approach__text { margin: var(--s-4) 0 0; max-width: 30ch; font-family: var(--font-display); font-weight: 400; font-size: clamp(28px, 3.4vw, 48px); line-height: 1.15; letter-spacing: var(--display-tracking); color: var(--ink); text-wrap: balance; }
+  /* a portfolio: sections as tall as their content, one even gap between them */
+  main > :is(section, .section):not(.hero, .section--hero) { height: auto; min-height: 0; display: block; padding: clamp(64px, 7vw, 112px) 0; }
+  main > :is(section, .section):not(.hero, .section--hero) > :is(.wrap, .container) { height: auto; min-height: 0; }
+  main > :is(section, .section):not(.hero, .section--hero) > :is(.wrap, .container):not(.grid) { display: block; }
   @media (min-width: 640px) and (max-height: 760px) {
     main > :is(.hero, .section--hero) { height: auto; min-height: 100svh; }
     main > :is(.hero, .section--hero) .hero__media { min-height: 480px; }
   }
-</style>
-<style>
+  .sec-label { font: 500 var(--t-small)/1.4 var(--font-text); color: var(--accent); margin: 0 0 var(--s-3); }
+  /* hero */
+  .hero__role { font-family: var(--font-display); font-size: clamp(22px, 2vw, 28px); line-height: 1.3; letter-spacing: -0.01em; color: var(--ink); margin-top: var(--s-4); max-width: 26ch; }
+  .hero__text > h1 + .hero__role { margin-top: var(--s-4); }
+  .profiles { display: flex; flex-wrap: wrap; gap: var(--s-2); margin: var(--s-5) 0 0; padding: 0; list-style: none; }
+  .profiles a { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; border-radius: 50%; color: var(--ink); background: color-mix(in oklab, var(--bg) 60%, white); border: 1px solid var(--line); transition: background .2s, transform .2s; }
+  .profiles a:hover { background: #fff; transform: translateY(-2px); }
+  .profiles svg { width: 20px; height: 20px; }
   @media (min-width: 1024px) {
     .hero__text { height: 100%; display: flex; flex-direction: column; }
     .hero__text > .hero-facts { margin-top: auto; padding-top: var(--s-5); border-top: 1px solid var(--line); }
     .hero-facts dd { font-family: var(--font-display); font-size: 32px; line-height: 1.1; letter-spacing: var(--display-tracking); font-weight: 400; }
   }
-</style>
-<!-- page CSS: inside the visuals only. The two figures (a chart and a diagram on white or grey) are shown whole. -->
-<style>
-  #projects .panel { --p-h: clamp(180px, 15vw, 240px); background: #fff; }
-  #projects .panel > .frame__img[data-fit] { object-fit: contain; padding: var(--s-4); box-sizing: border-box; }
-  #projects .panel > .frame__img:not([data-fit]) { object-position: 0% 0%; }
-  @media (max-width: 1023px) { #projects .card { grid-column: span 6; } }
-  @media (max-width: 639px) { #projects .card { grid-column: 1 / -1; } #projects .panel { --p-h: 170px; height: 170px; min-height: 0; flex: none; aspect-ratio: auto; } #projects .card > p { margin-top: 4px; } }
-  #paper .frame--split, #background .frame--split { background: #fff; }
-  #background .frame--split > .frame__img { object-fit: contain; padding: var(--s-5); box-sizing: border-box; }
-  #paper .frame--split > .frame__img { object-fit: contain; object-position: 50% 0%; padding: var(--s-6); box-sizing: border-box; }
-  #audit .frame--hero, #thesis .frame--hero { --ratio: 30%; background: #fff; }
-  #thesis .frame--hero { background: #f1f1f1; }
-  #audit .frame--hero > .frame__img, #thesis .frame--hero > .frame__img { object-fit: contain; padding: var(--s-5); box-sizing: border-box; }
-  @media (max-width: 639px) { #audit .frame--hero, #thesis .frame--hero { --ratio: 56%; } #audit .frame--hero > .frame__img, #thesis .frame--hero > .frame__img { padding: var(--s-2); } }
-  @media (min-width: 640px) and (max-width: 1023px) { #audit .frame--hero, #thesis .frame--hero { --ratio: 64%; } }
+  @media (max-width: 639px) { .hero__media .ly-float { display: none; } }
+  /* about */
+  .about__text p { font-size: var(--t-lead, 20px); line-height: 1.55; max-width: 60ch; }
+  .about__text p + p { margin-top: var(--s-4); }
+  .skills { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--s-6) var(--gutter); margin-top: var(--s-8, 64px); padding-top: var(--s-6); border-top: 1px solid var(--line); }
+  .skills h3 { font: 500 var(--t-small)/1.4 var(--font-text); color: var(--muted); margin: 0 0 var(--s-3); }
+  @media (max-width: 1023px) { .skills { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 479px) { .skills { grid-template-columns: minmax(0, 1fr); } }
+  .tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; list-style: none; }
+  .tags li { font-size: 13px; line-height: 1; padding: 7px 10px; border-radius: 999px; background: color-mix(in oklab, var(--bg) 55%, white); border: 1px solid var(--line); color: var(--ink); }
+  /* projects */
+  .projects { row-gap: var(--s-8, 64px); }
+  .project { display: flex; flex-direction: column; gap: var(--s-3); }
+  .project__pic { margin: 0 0 var(--s-3); aspect-ratio: 16 / 10; border-radius: var(--r-lg); overflow: hidden; background: #fff; border: 1px solid var(--line); }
+  .project__pic img { width: 100%; height: 100%; object-fit: cover; object-position: 0 0; display: block; transition: transform .4s cubic-bezier(.2,.7,.2,1); }
+  .project__pic--fit img { object-fit: contain; padding: var(--s-5); box-sizing: border-box; }
+  .project:hover .project__pic img { transform: scale(1.02); }
+  .project__meta { font-size: var(--t-small); color: var(--muted); margin: 0; }
+  .project h3 { font-family: var(--font-display); font-weight: 400; font-size: clamp(24px, 2.2vw, 32px); line-height: 1.15; letter-spacing: var(--display-tracking); margin: 0; }
+  .project > p:not(.project__meta) { margin: 0; max-width: 58ch; }
+  .project__results { margin: var(--s-2) 0 var(--s-2); padding: 0; list-style: none; display: grid; gap: var(--s-2); }
+  .project__results li { position: relative; padding-left: 18px; font-size: 15px; line-height: 1.45; color: var(--ink); }
+  .project__results li::before { content: ""; position: absolute; left: 0; top: .6em; width: 7px; height: 7px; border-radius: 2px; background: var(--accent); }
+  .project__links { display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-5); margin-top: var(--s-3); }
+  .ext { display: inline-flex; align-items: center; gap: 4px; min-height: 44px; font-weight: 500; color: var(--ink); text-decoration: underline; text-decoration-color: var(--line-strong, currentColor); text-underline-offset: 4px; }
+  .ext svg { width: 14px; height: 14px; transition: transform .2s; }
+  .ext:hover { color: var(--accent); }
+  .ext:hover svg { transform: translate(2px, -2px); }
+  /* experience and education */
+  .timeline { list-style: none; margin: 0; padding: 0; }
+  .timeline > li { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 9fr); gap: var(--s-3) var(--gutter); padding: var(--s-6) 0; border-top: 1px solid var(--line); }
+  .timeline > li:last-child { border-bottom: 1px solid var(--line); }
+  .timeline__when { font-size: var(--t-small); color: var(--muted); padding-top: 4px; }
+  .timeline__kind { display: block; color: var(--accent); font-weight: 500; margin-bottom: 2px; }
+  .timeline h3 { font-family: var(--font-display); font-weight: 400; font-size: clamp(22px, 1.9vw, 28px); line-height: 1.2; letter-spacing: var(--display-tracking); margin: 0; }
+  .timeline__org { color: var(--muted); margin: 4px 0 var(--s-3); }
+  .timeline__body p { max-width: 64ch; margin: 0; }
+  .timeline__body p + p { margin-top: var(--s-2); }
+  @media (max-width: 639px) { .timeline > li { grid-template-columns: minmax(0, 1fr); } }
+  /* certificates */
+  .certs .rows > li > p { color: var(--muted); }
+  #certificates .frame--split { background: #fff; }
+  #certificates .frame--split > .frame__img { object-fit: contain; padding: var(--s-5); box-sizing: border-box; }
+  /* contact */
+  .contact__mail { display: inline-block; margin-top: var(--s-5); font-family: var(--font-display); font-size: clamp(26px, 4.4vw, 60px); line-height: 1.1; letter-spacing: var(--display-tracking-xl); color: var(--ink); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 8px; text-decoration-color: var(--accent); overflow-wrap: anywhere; }
+  .contact__mail:hover { color: var(--accent); }
+  .contact__links { display: flex; flex-wrap: wrap; gap: var(--s-3); margin: var(--s-6) 0 0; padding: 0; list-style: none; }
+  .contact__links a { display: inline-flex; align-items: center; gap: var(--s-2); min-height: 44px; padding: 0 var(--s-4); border-radius: 999px; border: 1px solid var(--line-strong, var(--line)); color: var(--ink); font-weight: 500; transition: background .2s, transform .2s; }
+  .contact__links a:hover { background: color-mix(in oklab, var(--bg) 50%, white); transform: translateY(-2px); }
+  .contact__links svg { width: 18px; height: 18px; }
+  .site-footer { padding: 0 0 var(--s-6); }
+  .site-foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--s-3); padding-top: var(--s-5); border-top: 1px solid var(--line); font-size: var(--t-small); color: var(--muted); }
+  .site-foot a { color: var(--muted); }
 </style>
 </head>
 <body>
-<!-- type: service (a person hired for research and engineering work; site-kind other)
-     deal: hero split, nav nav-centre, close close-type, footer footer-columns, rhythm dark-band, buttons solid, mark dots, grounds none
-     palette swap-pastels (a cool, quiet blue for a data and research portfolio), type red-hat
-     moments: none. photo-chapters and word-highlight were dropped: both fell apart wherever their scripts did not load
-     every picture is Madan's own: his portrait and screenshots or figures from his projects. -->
 <header class="nav nav--centre">
   <div class="wrap nav__bar">
     <a class="skip-link" href="#top">Skip to content</a>
     <a class="nav__logo" href="#top"><span class="mark" data-mark="dots" aria-hidden="true"></span>Madan Pandey</a>
     <nav class="nav__links" aria-label="Main">
-      <div class="nav__item">
-        <a class="nav__link" href="#projects">Projects <svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-        <div class="nav__menu">
-          <div class="wrap grid">
-            <div class="menu-col span-3">
-              <p class="t-label">Software</p>
-              <a href="#bujha">Bujha AI<span>Answers questions with cited passages</span></a>
-              <a href="#audit">Nepal open-data audit<span>753 local governments checked</span></a>
-            </div>
-            <div class="menu-col span-3">
-              <p class="t-label">Research</p>
-              <a href="#paper">When Routing Does Not Help<span>Preprint on LLM judges</span></a>
-              <a href="#thesis">Bachelor's thesis<span>Reliability of vision models</span></a>
-            </div>
-          </div>
-        </div>
-      </div>
-      <div class="nav__item"><a class="nav__link" href="#paper">Preprint</a></div>
-      <div class="nav__item"><a class="nav__link" href="#background">Background</a></div>
+      <div class="nav__item"><a class="nav__link" href="#about">About</a></div>
+      <div class="nav__item"><a class="nav__link" href="#projects">Projects</a></div>
+      <div class="nav__item"><a class="nav__link" href="#experience">Experience</a></div>
+      <div class="nav__item"><a class="nav__link" href="#certificates">Certificates</a></div>
       <div class="nav__item"><a class="nav__link" href="#contact">Contact</a></div>
     </nav>
     <div class="nav__actions">
-      <a class="btn btn--primary" href="mailto:madanpandey1030@gmail.com">Email Madan</a>
+      <a class="btn btn--primary" href="mailto:madanpandey1030@gmail.com">Email me</a>
     </div>
     <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Menu">
       <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
@@ -127,18 +142,25 @@
   <section class="hero hero--split" data-enter aria-labelledby="hero-h">
     <div class="wrap"><div class="hero-text grid hero__grid">
       <div class="hero__text span-5">
-        <p class="hero__kicker"><span class="dot" aria-hidden="true"></span>Computer science graduate in Nepal</p>
-        <h1 id="hero-h">AI and data projects by Madan Pandey</h1>
-        <p class="hero__lead">I build retrieval and data systems, then measure how well they work. B.Tech in computer science from KIIT, ranked 67th of 4,276 students in my year.</p>
-        <div class="btn-row"><a class="btn btn--primary" href="mailto:madanpandey1030@gmail.com">Email Madan<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a><a class="btn btn--secondary" href="#projects">See the projects</a></div>
+        <p class="hero__kicker"><span class="dot" aria-hidden="true"></span>Computer science graduate, based in Nepal</p>
+        <h1 id="hero-h">Madan Pandey</h1>
+        <p class="hero__role">I build retrieval and data systems, and measure how well they work.</p>
+        <p class="hero__lead">B.Tech in Computer Science from KIIT, 2026, ranked 67th of 4,276 students in my year. I'm currently improving Bujha AI and working part-time as an IT specialist.</p>
+        <div class="btn-row"><a class="btn btn--primary" href="#projects">View projects<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a><a class="btn btn--secondary" href="mailto:madanpandey1030@gmail.com">Email me</a></div>
+        <ul class="profiles" aria-label="Profiles">
+          <li><a href="https://github.com/madaneeyy" aria-label="GitHub"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></a></li>
+          <li><a href="https://www.linkedin.com/in/madaneeyy/" aria-label="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2a2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6M2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/></svg></a></li>
+          <li><a href="https://orcid.org/0009-0000-2024-9119" aria-label="ORCID"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12 0C5.372 0 0 5.372 0 12s5.372 12 12 12 12-5.372 12-12S18.628 0 12 0zM7.369 4.378c.525 0 .947.431.947.947s-.422.947-.947.947a.95.95 0 0 1-.947-.947c0-.525.422-.947.947-.947zm-.722 3.038h1.444v10.041H6.647V7.416zm3.562 0h3.9c3.712 0 5.344 2.653 5.344 5.025 0 2.578-2.016 5.025-5.325 5.025h-3.919V7.416zm1.444 1.303v7.444h2.297c3.272 0 4.022-2.484 4.022-3.722 0-2.016-1.284-3.722-4.097-3.722h-2.222z"/></svg></a></li>
+          <li><a href="https://www.kaggle.com/datasets/themadanpandey/nepal-local-governments-linked-open-data-audit" aria-label="Kaggle"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M18.825 23.859c-.022.092-.117.141-.281.141h-3.139c-.187 0-.351-.082-.492-.248l-5.178-6.589-1.448 1.374v5.111c0 .235-.117.352-.351.352H5.505c-.236 0-.354-.117-.354-.352V.353c0-.233.118-.353.354-.353h2.431c.234 0 .351.12.351.353v14.343l6.203-6.272c.165-.165.33-.246.495-.246h3.239c.144 0 .236.06.285.18.046.149.034.255-.036.315l-6.555 6.344 6.836 8.507c.095.104.117.208.07.358"/></svg></a></li>
+        </ul>
         <dl class="hero-facts">
           <div><dt>CGPA at KIIT</dt><dd>9.06 / 10</dd></div>
           <div><dt>IELTS Academic</dt><dd>7.5</dd></div>
-          <div><dt>Projects with public code</dt><dd>4</dd></div>
+          <div><dt>Public projects</dt><dd>4</dd></div>
         </dl>
       </div>
       <div class="hero__media span-6 start-7">
-        <img src="img/madan-hero-1000.webp" srcset="img/madan-hero-640.webp 640w, img/madan-hero-1000.webp 1000w" sizes="(min-width: 1024px) 628px, 100vw" width="1000" height="1140" alt="Madan Pandey in a dark blazer and white shirt, smiling" style="--ly-pos: 50% 18%" fetchpriority="high" data-source="client" data-subject="Madan Pandey">
+        <img src="img/madan-hero-1000.webp" srcset="img/madan-hero-640.webp 640w, img/madan-hero-1000.webp 1000w" sizes="(min-width: 1024px) 628px, 100vw" width="1000" height="1140" alt="Madan Pandey in a dark blazer and white shirt, smiling" style="--ly-pos: 50% 18%" fetchpriority="high">
         <div class="ly-float">
           <div class="ly-float__row"><span class="ly-live">Now building</span><span>since Aug 2026</span></div>
           <div class="ly-float__title">Bujha AI, a research assistant</div>
@@ -147,151 +169,136 @@
     </div></div>
   </section>
 
+  <section class="section" id="about" aria-labelledby="about-h">
+    <div class="wrap">
+      <div class="grid">
+        <div class="span-4"><p class="sec-label">About</p><h2 id="about-h">A bit about me</h2></div>
+        <div class="about__text span-7 start-6">
+          <p>I'm a computer science graduate from Nepal. I moved to India at 17 for my degree at KIIT in Bhubaneswar, on the Study in India and KIIT International scholarships, and finished in 2026 with a CGPA of 9.06.</p>
+          <p>Since then I've built retrieval and data systems on my own and measured how well they actually work. I keep the benchmarks, tests and known limits next to the code, and I publish results that didn't work too.</p>
+        </div>
+      </div>
+      <div class="skills">
+        <div><h3>Languages</h3><ul class="tags"><li>Python</li><li>TypeScript</li><li>SQL</li><li>SPARQL</li><li>LaTeX</li></ul></div>
+        <div><h3>Machine learning</h3><ul class="tags"><li>PyTorch</li><li>Transformers</li><li>scikit-learn</li><li>ONNX Runtime</li><li>RAG</li></ul></div>
+        <div><h3>Data</h3><ul class="tags"><li>pandas</li><li>GeoPandas</li><li>SciPy</li><li>PostgreSQL</li><li>pgvector</li></ul></div>
+        <div><h3>Web and tooling</h3><ul class="tags"><li>FastAPI</li><li>React</li><li>Docker</li><li>GitHub Actions</li><li>pytest</li></ul></div>
+      </div>
+    </div>
+  </section>
+
   <section class="section" id="projects" aria-labelledby="projects-h">
     <div class="wrap">
-      <div class="section-head"><h2 id="projects-h">Four projects, newest first</h2><p>Two I built alone, one paper I wrote alone and one team thesis. The code and data for each are public.</p></div>
-      <div class="grid">
-        <a class="card card--open card--row span-3" href="#bujha">
-          <div class="panel panel--top"><img class="frame__img" src="img/work/bujha-chat.webp" alt="Bujha AI answering a question with numbered citations beside the source passage" width="1440" height="900" loading="lazy" data-source="client" data-subject="Bujha AI"></div>
+      <div class="section-head"><p class="sec-label">Projects</p><h2 id="projects-h">Selected work</h2><p>Four projects from 2026, newest first. The code and data for each are public.</p></div>
+      <div class="grid projects">
+        <article class="project span-6">
+          <figure class="project__pic"><img src="img/work/bujha-chat.webp" alt="Bujha AI answering a question with numbered citations beside the source passage" width="1440" height="900" loading="lazy"></figure>
+          <p class="project__meta">Solo project, August 2026 to now</p>
           <h3>Bujha AI</h3>
-          <p>Ask questions about papers, files and GitHub code. Every answer cites its passage.</p>
-        </a>
-        <a class="card card--open card--row span-3" href="#audit">
-          <div class="panel panel--top"><img class="frame__img" src="img/work/audit-problems.webp" alt="Bar chart of the data problems found in Wikidata, OpenStreetMap and Wikipedia" width="1004" height="629" loading="lazy" data-fit data-source="client" data-subject="Nepal open-data audit"></div>
+          <p>A research workspace. Collect papers, files and GitHub repositories, then ask questions; every answer cites the exact passage and page it used.</p>
+          <ul class="project__results"><li>A reranker raised ranking quality (MRR) from 0.735 to 0.848 on 99 questions</li><li>The right file reached the top five in code search 58% of the time, up from 35.5%</li><li>1.8% of cited claims were unsupported across 32 answers; 158 tests run on every push</li></ul>
+          <ul class="tags"><li>Python</li><li>FastAPI</li><li>React</li><li>TypeScript</li><li>PostgreSQL</li><li>pgvector</li><li>Docker</li></ul>
+          <div class="project__links"><a class="ext" href="https://bujha.vercel.app/">Live site<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10M7 17L17 7"/></svg></a><a class="ext" href="https://github.com/madaneeyy/bujha-ai">Code<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10M7 17L17 7"/></svg></a><a class="ext" href="https://github.com/madaneeyy/bujha-ai/blob/main/evaluation/ABLATION.md">Evaluation<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10M7 17L17 7"/></svg></a></div>
+        </article>
+        <article class="project span-6">
+          <figure class="project__pic project__pic--fit"><img src="img/work/audit-causes.webp" alt="Bar chart: why Wikidata, Wikipedia and OpenStreetMap disagree with official records" width="1003" height="444" loading="lazy"></figure>
+          <p class="project__meta">Solo project, September to December 2026</p>
           <h3>Nepal open-data audit</h3>
-          <p>Three open sources checked against official records for 753 local governments.</p>
-        </a>
-        <a class="card card--open card--row span-3" href="#paper">
-          <div class="panel panel--top"><img class="frame__img" src="img/work/paper-design.webp" alt="Diagram of the routing design tested in the preprint" width="1400" height="540" loading="lazy" data-fit data-source="client" data-subject="When Routing Does Not Help"></div>
+          <p>Checked Wikidata, OpenStreetMap and Wikipedia against official records for Nepal's 753 local governments, then fixed errors on the live sites.</p>
+          <ul class="project__results"><li>34 data-quality checks and 91 tests, re-run every week on GitHub Actions</li><li>Of 1,007 disagreements, 62% were outdated values and 3% were wrong</li><li>38 cited corrections cut confirmed errors from 111 to 81</li></ul>
+          <ul class="tags"><li>Python</li><li>pandas</li><li>GeoPandas</li><li>scikit-learn</li><li>SPARQL</li><li>pytest</li></ul>
+          <div class="project__links"><a class="ext" href="https://github.com/madaneeyy/nepal-palika-data-audit">Code<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10M7 17L17 7"/></svg></a><a class="ext" href="https://doi.org/10.5281/zenodo.24943845">Dataset<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10M7 17L17 7"/></svg></a><a class="ext" href="https://www.kaggle.com/datasets/themadanpandey/nepal-local-governments-linked-open-data-audit">Kaggle<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10M7 17L17 7"/></svg></a><a class="ext" href="https://www.wikidata.org/wiki/Special:Contributions/Iscogun">Wikidata edits<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10M7 17L17 7"/></svg></a></div>
+        </article>
+        <article class="project span-6">
+          <figure class="project__pic project__pic--fit"><img src="img/work/paper-design.webp" alt="Diagram of the routing design tested in the preprint" width="1400" height="540" loading="lazy"></figure>
+          <p class="project__meta">Preprint, sole author, 2026. Submitted to NEJLT</p>
           <h3>When Routing Does Not Help</h3>
-          <p>A preprint on LLM judges: three models, 1,352 sentences, five languages.</p>
-        </a>
-        <a class="card card--open card--row span-3" href="#thesis">
-          <div class="panel panel--top"><img class="frame__img" src="img/work/thesis-samples.webp" alt="Three EuroSAT satellite images used in the thesis" width="1445" height="405" loading="lazy" data-fit data-source="client" data-subject="Bachelor's thesis"></div>
-          <h3>Bachelor's thesis</h3>
-          <p>Are classifiers with similar accuracy equally reliable? My part was the ViT.</p>
-        </a>
+          <p>Tested whether sending each sentence to a prompt written for its likely error makes LLM judges of RAG answers more accurate. The analysis plan was fixed before any results.</p>
+          <ul class="project__results"><li>3 LLM judges, 1,352 human-labelled sentences, 5 languages</li><li>Routing lowered accuracy for 2 of the 3 judges</li><li>A separate re-implementation reproduced every main result</li></ul>
+          <ul class="tags"><li>Python</li><li>PyTorch</li><li>Transformers</li><li>Statistics</li><li>LaTeX</li></ul>
+          <div class="project__links"><a class="ext" href="https://doi.org/10.5281/zenodo.24634163">Preprint<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10M7 17L17 7"/></svg></a><a class="ext" href="https://doi.org/10.5281/zenodo.24629141">Code and data<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10M7 17L17 7"/></svg></a><a class="ext" href="https://github.com/madaneeyy/rag-llm-judge-reliability">GitHub<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10M7 17L17 7"/></svg></a></div>
+        </article>
+        <article class="project span-6">
+          <figure class="project__pic project__pic--fit"><img src="img/work/thesis-samples.webp" alt="Three EuroSAT satellite images used in the thesis: a highway junction, a residential area and pasture" width="1445" height="405" loading="lazy"></figure>
+          <p class="project__meta">Bachelor's thesis, team of five, 2026. Graded O</p>
+          <h3>Reliability of vision models</h3>
+          <p>Compared ResNet-18, ViT-Small and Vision Mamba on natural, satellite and medical images for accuracy, calibration and robustness. My part was the Vision Transformer.</p>
+          <ul class="project__results"><li>86.0% on CIFAR-100, against 82.7% for the next model</li><li>About 98% on noisy EuroSAT, where ResNet-18 fell below 50%</li><li>Temperature scaling made calibration worse on 2 of 3 datasets</li></ul>
+          <ul class="tags"><li>Python</li><li>PyTorch</li><li>Vision Transformer</li><li>CIFAR-100</li><li>EuroSAT</li></ul>
+          <div class="project__links"><a class="ext" href="https://drive.google.com/file/d/1eDSCN2mKJjZUnJqsDBuVANNxtXy142E3/view?usp=sharing">Full report<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10M7 17L17 7"/></svg></a></div>
+        </article>
       </div>
     </div>
   </section>
 
-  <section class="section" id="bujha" aria-labelledby="bujha-h">
-    <div class="wrap grid">
-      <div class="span-5 stack-5">
-        <h2 id="bujha-h">Bujha AI answers from the sources you give it</h2>
-        <p class="t-lead">Collect papers, uploads and GitHub repositories, then ask. Each citation opens the exact passage and page. I built all of it alone, from the React front end to the FastAPI back end and vector search.</p>
-        <ul class="rows">
-          <li><span class="rows__name">Ranking quality with a reranker</span><p>MRR on 99 questions. <a class="link" href="https://github.com/madaneeyy/bujha-ai/blob/main/evaluation/ABLATION.md">Ablation</a></p><span class="rows__value">0.735 to 0.848</span></li>
-          <li><span class="rows__name">Right file in code search top five</span><p>200 questions. <a class="link" href="https://github.com/madaneeyy/bujha-ai/blob/main/evaluation/github_benchmark/GITHUB_RETRIEVAL.md">Benchmark</a></p><span class="rows__value">35.5% to 58%</span></li>
-          <li><span class="rows__name">Unsupported cited claims</span><p>Over 32 answers. <a class="link" href="https://github.com/madaneeyy/bujha-ai/blob/main/evaluation/GROUNDING.md">Grounding check</a></p><span class="rows__value">1.8%</span></li>
-        </ul>
-        <div class="btn-row"><a class="link" href="https://bujha.vercel.app/">Open the live site</a><a class="link" href="https://github.com/madaneeyy/bujha-ai">Read the code</a></div>
-      </div>
-      <div class="frame frame--photo frame--split span-6 start-7">
-        <img class="frame__img" src="img/work/bujha-discover.webp" alt="The Bujha AI discover page with a collection of papers and repositories" width="1440" height="900" loading="lazy" style="object-position: 0% 0%" data-source="client" data-subject="Bujha AI">
-      </div>
-    </div>
-  </section>
-
-  <section class="section" id="audit" aria-labelledby="audit-h">
-    <div class="wrap stack-6">
-      <div class="grid">
-        <h2 class="span-5" id="audit-h">Nepal's open data is mostly outdated</h2>
-        <div class="span-6 start-7 stack-4">
-          <p>A Python pipeline links five sources to the 753 official local governments and runs 34 checks, with 91 tests and a weekly re-run. Of 1,007 disagreements, 62% were old values and 3% were wrong. My 38 cited corrections cut confirmed errors from 111 to 81.</p>
-          <div class="btn-row"><a class="link" href="https://github.com/madaneeyy/nepal-palika-data-audit">Read the code</a><a class="link" href="https://doi.org/10.5281/zenodo.24943845">Get the dataset</a><a class="link" href="https://www.wikidata.org/wiki/Special:Contributions/Iscogun">See my Wikidata edits</a></div>
-        </div>
-      </div>
-      <div class="frame frame--photo frame--hero">
-        <img class="frame__img" src="img/work/audit-causes.webp" alt="Bar chart: most disagreements in Wikipedia and Wikidata are outdated values, most in OpenStreetMap are naming differences" width="1003" height="444" loading="lazy" data-source="client" data-subject="Nepal open-data audit">
-      </div>
-    </div>
-  </section>
-
-  <section class="section ground-inverse" id="paper" aria-labelledby="paper-h">
-    <div class="wrap grid">
-      <div class="span-5 stack-5">
-        <h2 id="paper-h">When Routing Does Not Help, my preprint on LLM judges</h2>
-        <p class="t-lead">LLMs often judge whether another model's answer is supported by its sources. I tested sending each sentence to a prompt written for its likely mistake, with the analysis plan written down first.</p>
-        <ul class="rows">
-          <li><span class="rows__name">Judges made less accurate</span><p>The third was unchanged.</p><span class="rows__value">2 of 3</span></li>
-          <li><span class="rows__name">Main results reproduced</span><p>By a separate re-implementation.</p><span class="rows__value">All</span></li>
-        </ul>
-        <p class="t-small">Sole author. Submitted to the Northern European Journal of Language Technology, November 2026.</p>
-        <div class="btn-row"><a class="link" href="https://doi.org/10.5281/zenodo.24634163">Read the preprint</a><a class="link" href="https://doi.org/10.5281/zenodo.24629141">Code and data</a><a class="link" href="https://github.com/madaneeyy/rag-llm-judge-reliability">GitHub</a></div>
-      </div>
-      <div class="frame frame--photo frame--split span-6 start-7">
-        <img class="frame__img" src="img/work/paper-title.webp" alt="The title page and abstract of the preprint When Routing Does Not Help, by Madan Pandey" width="1440" height="1006" loading="lazy" data-source="client" data-subject="Preprint">
-      </div>
-    </div>
-  </section>
-
-  <section class="section" id="thesis" aria-labelledby="thesis-h">
-    <div class="wrap stack-6">
-      <div class="grid">
-        <h2 class="span-5" id="thesis-h">Bachelor's thesis comparing ResNet, ViT and Mamba</h2>
-        <div class="span-6 start-7 stack-4">
-          <p>Five of us compared ResNet-18, ViT-Small and Vision Mamba on natural, satellite and medical images. I built the Vision Transformer. It reached 86.0% on CIFAR-100 against 82.7%, and held near 98% on noisy EuroSAT while ResNet-18 fell below 50%. Graded O, the top grade.</p>
-          <p><a class="link" href="https://drive.google.com/file/d/1eDSCN2mKJjZUnJqsDBuVANNxtXy142E3/view?usp=sharing">Read the full report</a></p>
-        </div>
-      </div>
-      <div class="frame frame--photo frame--hero">
-        <img class="frame__img" src="img/work/thesis-vit.webp" alt="Diagram of the Vision Transformer: image patches, linear projection, transformer encoder and classification head" width="1140" height="580" loading="lazy" data-source="client" data-subject="Bachelor's thesis">
-      </div>
-    </div>
-  </section>
-
-  <section class="section" id="approach" aria-labelledby="approach-h">
+  <section class="section" id="experience" aria-labelledby="experience-h">
     <div class="wrap">
-      <h2 class="approach__label" id="approach-h">How I work</h2>
-      <p class="approach__text">I keep the benchmarks, tests and known limits next to the code, and I publish results that did not work: the routing idea in my preprint made two of three judges less accurate.</p>
+      <div class="section-head"><p class="sec-label">Experience</p><h2 id="experience-h">Work and education</h2></div>
+      <ol class="timeline">
+        <li>
+          <div class="timeline__when"><span class="timeline__kind">Work</span>June 2026 to now</div>
+          <div class="timeline__body">
+            <h3>IT Specialist, part-time</h3>
+            <p class="timeline__org">GMS Consultancy Pvt. Ltd., Nepal</p>
+            <p>I've built websites for about ten client companies and maintain the firm's own site. I set up the Tigg business software for clients, fix their technical problems and show their staff how to use it.</p>
+          </div>
+        </li>
+        <li>
+          <div class="timeline__when"><span class="timeline__kind">Education</span>September 2022 to April 2026</div>
+          <div class="timeline__body">
+            <h3>B.Tech (Hons) in Computer Science and Engineering</h3>
+            <p class="timeline__org">Kalinga Institute of Industrial Technology (KIIT), Bhubaneswar, India</p>
+            <p>CGPA 9.06 out of 10 over 162 credits. Ranked 67th of 4,276 students in my year (top 1.6%). Both final-year projects graded O, the top grade; my last two semesters were my best (9.87 and 9.60).</p>
+          </div>
+        </li>
+        <li>
+          <div class="timeline__when"><span class="timeline__kind">English</span>November 2026</div>
+          <div class="timeline__body">
+            <h3>IELTS Academic, 7.5 overall</h3>
+            <p class="timeline__org">Listening 9.0, reading 8.5, writing 6.5, speaking 6.5</p>
+            <p>My degree was taught in English.</p>
+          </div>
+        </li>
+      </ol>
     </div>
   </section>
 
-  <section class="section" id="background" aria-labelledby="background-h">
+  <section class="section certs" id="certificates" aria-labelledby="certificates-h">
     <div class="wrap grid">
-      <div class="span-5 stack-5">
-        <h2 id="background-h">Background: KIIT, GMS Consultancy and courses</h2>
-        <ul class="rows">
-          <li><span class="rows__name">B.Tech (Hons) in Computer Science, KIIT</span><p>Bhubaneswar, India, 2022 to 2026, on two scholarships. Ranked 67th of 4,276; both final-year projects graded O.</p><span class="rows__value">CGPA 9.06</span></li>
-          <li><span class="rows__name">IT Specialist, GMS Consultancy</span><p>Part-time in Nepal. Websites for about ten client firms and Tigg software set-up.</p><span class="rows__value">2026 to now</span></li>
-          <li><span class="rows__name">IELTS Academic</span><p>Listening 9.0, reading 8.5, writing 6.5, speaking 6.5. November 2026.</p><span class="rows__value">7.5</span></li>
-          <li><span class="rows__name">Courses outside the degree</span><p><a class="link" href="https://www.credly.com/go/J1eSp9a0">Retrieval-Augmented Generation</a> (IBM), Intermediate Machine Learning (Kaggle), <a class="link" href="https://coursera.org/verify/ZS842I6423T4">Data, Data, Everywhere</a> (Google), <a class="link" href="https://coursera.org/verify/PQHT001X1UP1">Business Analytics</a> (CU Boulder) and <a class="link" href="https://coursera.org/verify/WM9VWOXM5KZ6">Strategy and Game Theory</a> (IIM Ahmedabad).</p><span class="rows__value">2025 to 2026</span></li>
+      <div class="span-6">
+        <p class="sec-label">Certificates</p>
+        <h2 id="certificates-h">Courses outside my degree</h2>
+        <ul class="rows" style="margin-top: var(--s-6)">
+          <li><span class="rows__name">Retrieval-Augmented Generation for Enhanced AI Outputs</span><p>IBM SkillsBuild, December 2026. <a class="link" href="https://www.credly.com/go/J1eSp9a0">Verify</a></p></li>
+          <li><span class="rows__name">Intermediate Machine Learning</span><p>Kaggle Learn, December 2026</p></li>
+          <li><span class="rows__name">Foundations: Data, Data, Everywhere</span><p>Google, via Coursera, September 2025. <a class="link" href="https://coursera.org/verify/ZS842I6423T4">Verify</a></p></li>
+          <li><span class="rows__name">Business Analytics for Decision Making</span><p>University of Colorado Boulder, via Coursera, March 2025. <a class="link" href="https://coursera.org/verify/PQHT001X1UP1">Verify</a></p></li>
+          <li><span class="rows__name">Strategy and Game Theory for Management</span><p>IIM Ahmedabad, via Coursera, March 2025. <a class="link" href="https://coursera.org/verify/WM9VWOXM5KZ6">Verify</a></p></li>
         </ul>
       </div>
       <div class="frame frame--photo frame--split span-6 start-7">
-        <img class="frame__img" src="img/work/kaggle-certificate.webp" alt="Madan Pandey's Kaggle certificate for Intermediate Machine Learning, December 2026" width="1400" height="863" loading="lazy" data-source="client" data-subject="Kaggle certificate">
+        <img class="frame__img" src="img/work/kaggle-certificate.webp" alt="Madan Pandey's Kaggle certificate for Intermediate Machine Learning, December 2026" width="1400" height="863" loading="lazy">
       </div>
+    </div>
+  </section>
+  <section class="section" id="contact" aria-labelledby="contact-h">
+    <div class="wrap">
+    <p class="sec-label">Contact</p>
+    <h2 id="contact-h">Get in touch</h2>
+    <p class="t-lead" style="margin-top: var(--s-3)">Email is the quickest way to reach me.</p>
+    <a class="contact__mail" href="mailto:madanpandey1030@gmail.com">madanpandey1030@gmail.com</a>
+    <ul class="contact__links">
+      <li><a href="https://github.com/madaneeyy"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>GitHub</a></li>
+      <li><a href="https://www.linkedin.com/in/madaneeyy/"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2a2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6M2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/></svg>LinkedIn</a></li>
+      <li><a href="https://orcid.org/0009-0000-2024-9119"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12 0C5.372 0 0 5.372 0 12s5.372 12 12 12 12-5.372 12-12S18.628 0 12 0zM7.369 4.378c.525 0 .947.431.947.947s-.422.947-.947.947a.95.95 0 0 1-.947-.947c0-.525.422-.947.947-.947zm-.722 3.038h1.444v10.041H6.647V7.416zm3.562 0h3.9c3.712 0 5.344 2.653 5.344 5.025 0 2.578-2.016 5.025-5.325 5.025h-3.919V7.416zm1.444 1.303v7.444h2.297c3.272 0 4.022-2.484 4.022-3.722 0-2.016-1.284-3.722-4.097-3.722h-2.222z"/></svg>ORCID</a></li>
+      <li><a href="https://www.kaggle.com/datasets/themadanpandey/nepal-local-governments-linked-open-data-audit"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M18.825 23.859c-.022.092-.117.141-.281.141h-3.139c-.187 0-.351-.082-.492-.248l-5.178-6.589-1.448 1.374v5.111c0 .235-.117.352-.351.352H5.505c-.236 0-.354-.117-.354-.352V.353c0-.233.118-.353.354-.353h2.431c.234 0 .351.12.351.353v14.343l6.203-6.272c.165-.165.33-.246.495-.246h3.239c.144 0 .236.06.285.18.046.149.034.255-.036.315l-6.555 6.344 6.836 8.507c.095.104.117.208.07.358"/></svg>Kaggle</a></li>
+    </ul>
     </div>
   </section>
 </main>
 
-<footer class="footer closing" id="contact" aria-labelledby="close-h">
-  <div class="wrap">
-    <div class="closing__cta close--type">
-      <div class="section-head">
-        <h2 id="close-h">Write to me about your project</h2>
-        <p>madanpandey1030@gmail.com is the fastest way to reach me.</p>
-      </div>
-      <a class="btn btn--primary btn--xl btn--wide" href="mailto:madanpandey1030@gmail.com">Email Madan<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
-    </div>
-    <div class="closing__links">
-      <div class="grid">
-        <div class="span-4 stack-4">
-          <a class="nav__logo" href="#top"><span class="mark" data-mark="dots" aria-hidden="true"></span>Madan Pandey</a>
-          <p class="footer__lede">Retrieval, data and evaluation work.</p>
-        </div>
-        <div class="span-2 footer__col"><h3>Projects</h3><ul><li><a href="#bujha">Bujha AI</a></li><li><a href="#audit">Open-data audit</a></li></ul></div>
-        <div class="span-2 footer__col"><h3>Research</h3><ul><li><a href="#paper">Preprint</a></li><li><a href="#thesis">Thesis</a></li></ul></div>
-        <div class="span-2 footer__col"><h3>Background</h3><ul><li><a href="#background">Education</a></li><li><a href="#contact">Contact</a></li></ul></div>
-        <div class="span-2 footer__col"><h3>Profiles</h3><ul><li><a href="https://github.com/madaneeyy">GitHub</a></li><li><a href="https://www.linkedin.com/in/madaneeyy/">LinkedIn</a></li><li><a href="https://orcid.org/0009-0000-2024-9119">ORCID</a></li><li><a href="https://www.kaggle.com/datasets/themadanpandey/nepal-local-governments-linked-open-data-audit">Kaggle</a></li></ul></div>
-      </div>
-      <div class="footer__legal">
-        <span>&copy; 2026 Madan Pandey, Nepal</span>
-        <div class="socials"></div>
-      </div>
-    </div>
-  </div>
+<footer class="site-footer">
+  <div class="wrap site-foot"><span>&copy; 2026 Madan Pandey</span><a href="#top">Back to top</a></div>
 </footer>
 
 <script type="module" src="assets/system.js"></script>
