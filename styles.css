@@ -7,7 +7,6 @@
   --text: #1f2733;      /* body copy */
   --crimson: #c8102e;   /* source markers and focus only */
   --mist: #edf1f6;      /* panels */
-  --panel: #d5dfec;     /* behind the portrait */
   --slate: #586474;     /* secondary text */
   --rule: #d6dce4;
 
@@ -77,7 +76,7 @@ main > * {
 
 /* ---------- intro: the portrait stands on the section's baseline ---------- */
 .intro {
-  display: grid; grid-template-columns: minmax(0, var(--measure)) 21rem;
+  display: grid; grid-template-columns: minmax(0, 1fr) 25rem;
   column-gap: var(--gap); row-gap: 0; align-items: end;
   padding-top: 3.5rem;
   margin-bottom: 4rem;
@@ -89,14 +88,8 @@ main > * {
 .lede { font-size: 1.28rem; line-height: 1.55; margin-top: 1.4rem; }
 .how { color: var(--slate); font-size: 0.98rem; }
 
-/* the photo stands in front of a panel that starts at shoulder height;
-   the panel edges frame the arms, so the crop reads as deliberate */
-.portrait { position: relative; margin: 0; justify-self: end; width: 100%; }
-.portrait::before {
-  content: ""; position: absolute; left: 0; right: 0; bottom: 0; top: 34%;
-  background: var(--panel);
-}
-.portrait img { position: relative; display: block; width: 100%; height: auto; }
+.portrait { margin: 0; justify-self: end; width: 100%; }
+.portrait img { display: block; width: 100%; height: auto; }
 
 .reach {
   display: grid; grid-template-columns: repeat(2, minmax(0, max-content)); gap: 0.9rem 2.5rem;
@@ -208,7 +201,7 @@ details p { margin-top: 0.6rem; }
 @media (max-width: 900px) {
   .project { grid-template-columns: minmax(0, 1fr); gap: 1.75rem; }
   .intro { grid-template-columns: minmax(0, 1fr); gap: 0; padding-top: 2rem; }
-  .portrait { order: -1; justify-self: start; width: 15rem; border-bottom: 4px solid var(--ink); margin-bottom: 1.75rem; }
+  .portrait { order: -1; justify-self: start; width: min(20rem, 100%); border-bottom: 4px solid var(--ink); margin-bottom: 1.75rem; }
   .intro::after { display: none; }
   .intro-text { padding-bottom: 0; }
   .sources { position: static; border-top: 1px solid var(--rule); padding-top: 1rem; }
