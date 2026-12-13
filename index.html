@@ -40,10 +40,6 @@
 }
 </style>
 <script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
-<script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
-<link rel="modulepreload" href="assets/moments/moments.js">
-<link rel="modulepreload" href="assets/moments/lib.js">
-<link rel="modulepreload" href="assets/moments/word-highlight/moment.js">
 <!-- sections as tall as their content (the client found full-screen sections left too much blank space):
      one even gap between sections at every width, instead of system.css's one-window-per-section heights. -->
 <style>
@@ -54,7 +50,9 @@
   main > :is(section, .section):not(.hero, .section--hero) > :is(.wrap, .container), footer.closing > .wrap { height: auto; min-height: 0; }
   main > .section + .section:not(.ground-inverse), main > .ground-inverse + .section { border-top: 0; }
   footer.closing .closing__links { margin-top: clamp(64px, 7vw, 104px); }
-  #approach .mo-wh__text { margin-top: var(--s-4); }
+  #approach { padding-block: clamp(48px, 6vw, 88px); }
+  #approach .approach__label { font-family: var(--font-text); font-size: var(--t-small); font-weight: 500; letter-spacing: 0; color: var(--muted); margin: 0; }
+  #approach .approach__text { margin: var(--s-4) 0 0; max-width: 30ch; font-family: var(--font-display); font-weight: 400; font-size: clamp(28px, 3.4vw, 48px); line-height: 1.15; letter-spacing: var(--display-tracking); color: var(--ink); text-wrap: balance; }
   @media (min-width: 640px) and (max-height: 760px) {
     main > :is(.hero, .section--hero) { height: auto; min-height: 100svh; }
     main > :is(.hero, .section--hero) .hero__media { min-height: 480px; }
@@ -88,7 +86,7 @@
 <!-- type: service (a person hired for research and engineering work; site-kind other)
      deal: hero split, nav nav-centre, close close-type, footer footer-columns, rhythm dark-band, buttons solid, mark dots, grounds none
      palette swap-pastels (a cool, quiet blue for a data and research portfolio), type red-hat
-     moments: word-highlight (#approach); photo-chapters was dropped: it fell apart wherever its script did not load
+     moments: none. photo-chapters and word-highlight were dropped: both fell apart wherever their scripts did not load
      every picture is Madan's own: his portrait and screenshots or figures from his projects. -->
 <header class="nav nav--centre">
   <div class="wrap nav__bar">
@@ -243,10 +241,10 @@
     </div>
   </section>
 
-  <section class="section statement" id="approach" data-moment="word-highlight" aria-label="How I work">
+  <section class="section" id="approach" aria-labelledby="approach-h">
     <div class="wrap">
-      <p class="t-label">How I work</p>
-      <p class="mo-wh__text">I keep the benchmarks, tests and known limits next to the code, and I publish results that did not work: the routing idea in my preprint made two of three judges <strong>less accurate</strong>.</p>
+      <h2 class="approach__label" id="approach-h">How I work</h2>
+      <p class="approach__text">I keep the benchmarks, tests and known limits next to the code, and I publish results that did not work: the routing idea in my preprint made two of three judges less accurate.</p>
     </div>
   </section>
 
