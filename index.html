@@ -100,6 +100,17 @@
   .interests { list-style: none; margin: 0; padding: 0; }
   .interests > li { padding: var(--s-4) 0; border-top: 1px solid var(--line); font-family: var(--font-display); font-size: clamp(20px, 1.7vw, 24px); line-height: 1.3; letter-spacing: var(--display-tracking); }
   .interests > li:last-child { border-bottom: 1px solid var(--line); }
+  .apps { margin-top: var(--s-7, 48px); }
+  .apps > h3 { font-family: var(--font-display); font-weight: 400; font-size: clamp(22px, 1.9vw, 28px); line-height: 1.2; letter-spacing: var(--display-tracking); margin: 0 0 var(--s-5); }
+  .apps__grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gutter); }
+  .app { display: flex; flex-direction: column; gap: var(--s-2); padding: var(--s-5); border-radius: var(--r-lg); background: color-mix(in oklab, var(--bg) 45%, white); border: 1px solid var(--line); }
+  .app h4 { font: 500 19px/1.3 var(--font-text); margin: 0; }
+  .app > p:not(.project__meta) { margin: 0; font-size: 15px; line-height: 1.5; }
+  .app .tags { margin-top: var(--s-2); }
+  .app .tags li { background: #fff; }
+  .app .project__links { margin-top: auto; padding-top: var(--s-1, 4px); }
+  @media (max-width: 1023px) { .apps__grid { grid-template-columns: minmax(0, 1fr); } }
+  @media (max-width: 767px) { .app { padding: var(--s-4); } .apps { margin-top: var(--s-6); } }
   .project { scroll-margin-top: 88px; }
   .timeline { list-style: none; margin: 0; padding: 0; }
   .timeline > li { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 9fr); gap: var(--s-3) var(--gutter); padding: var(--s-6) 0; border-top: 1px solid var(--line); }
@@ -208,11 +219,11 @@
         </div>
       </div>
       <div class="skills">
-        <div><h3>Languages</h3><ul class="tags"><li>Python</li><li>TypeScript</li><li>SQL</li><li>SPARQL</li><li>LaTeX</li></ul></div>
+        <div><h3>Languages</h3><ul class="tags"><li>Python</li><li>TypeScript</li><li>Dart</li><li>SQL</li><li>SPARQL</li><li>LaTeX</li></ul></div>
         <div><h3>Machine learning and LLMs</h3><ul class="tags"><li>PyTorch</li><li>Hugging Face Transformers</li><li>sentence-transformers</li><li>scikit-learn</li><li>fastembed (ONNX)</li><li>Ollama</li><li>Gemini API</li><li>Groq API</li><li>BM25</li></ul></div>
         <div><h3>Data and statistics</h3><ul class="tags"><li>pandas</li><li>NumPy</li><li>SciPy</li><li>statsmodels</li><li>GeoPandas</li><li>Shapely</li><li>PyArrow</li><li>Matplotlib</li><li>Overpass API</li></ul></div>
         <div><h3>Back end</h3><ul class="tags"><li>FastAPI</li><li>Pydantic</li><li>Uvicorn</li><li>PostgreSQL</li><li>pgvector</li><li>Supabase</li><li>PyMuPDF</li></ul></div>
-        <div><h3>Front end</h3><ul class="tags"><li>React</li><li>Vite</li><li>Tailwind CSS</li><li>KaTeX</li></ul></div>
+        <div><h3>Front end and mobile</h3><ul class="tags"><li>React</li><li>Vite</li><li>Tailwind CSS</li><li>KaTeX</li><li>Flutter</li><li>BLoC</li><li>Provider</li><li>Isar</li></ul></div>
         <div><h3>Testing and delivery</h3><ul class="tags"><li>pytest</li><li>Ruff</li><li>ESLint</li><li>Docker</li><li>GitHub Actions</li><li>Git</li></ul></div>
       </div>
     </div>
@@ -270,6 +281,32 @@
           <ul class="project__results"><li>86.0% on CIFAR-100, against 82.7% for the next model</li><li>About 98% on noisy EuroSAT, where ResNet-18 fell below 50%</li><li>Temperature scaling made calibration worse on 2 of 3 datasets</li></ul>
           <div class="project__links"><a class="ext" href="https://drive.google.com/file/d/1eDSCN2mKJjZUnJqsDBuVANNxtXy142E3/view?usp=sharing">Full report<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10M7 17L17 7"/></svg></a></div>
         </article>
+      </div>
+      <div class="apps">
+        <h3 id="apps-h">Mobile apps in Flutter</h3>
+        <div class="apps__grid">
+          <article class="app">
+            <h4>Blog app</h4>
+            <p class="project__meta">Solo project, January to July 2026</p>
+            <p>Sign up, write a post with a cover image and read what others have published. Accounts and posts are stored in Supabase, and the code is split into data, domain and presentation layers.</p>
+            <ul class="tags"><li>Flutter</li><li>Dart</li><li>BLoC</li><li>Supabase</li><li>get_it</li></ul>
+            <div class="project__links"><a class="ext" href="https://github.com/madaneeyy/Blog-App">Code<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10M7 17L17 7"/></svg></a></div>
+          </article>
+          <article class="app">
+            <h4>Habit tracker</h4>
+            <p class="project__meta">Solo project, 2025 to 2026</p>
+            <p>Daily check-ins, streaks and a heatmap of each habit over time, saved on the device.</p>
+            <ul class="tags"><li>Flutter</li><li>Dart</li><li>Provider</li><li>Isar</li></ul>
+            <div class="project__links"><a class="ext" href="https://github.com/madaneeyy/habit_tracker">Code<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10M7 17L17 7"/></svg></a></div>
+          </article>
+          <article class="app">
+            <h4>Notes app</h4>
+            <p class="project__meta">Solo project, August 2025</p>
+            <p>Create, edit and delete notes, stored in a local Isar database.</p>
+            <ul class="tags"><li>Flutter</li><li>Dart</li><li>Provider</li><li>Isar</li></ul>
+            <div class="project__links"><a class="ext" href="https://github.com/madaneeyy/notes_App">Code<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10M7 17L17 7"/></svg></a></div>
+          </article>
+        </div>
       </div>
     </div>
   </section>
